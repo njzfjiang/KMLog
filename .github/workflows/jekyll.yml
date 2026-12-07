@@ -37,7 +37,15 @@ jobs:
         # https://github.com/ruby/setup-ruby/releases/tag/v1.207.0
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.1' # Not needed with a .ruby-version file
+          # Must be >= 3.2: the lockfile resolves activesupport 8.1.x, which
+          # requires Ruby >= 3.2 (3.1 fails with "activesupport requires Ruby").
+          # Also matches the Ruby used to generate Gemfile.lock, so the
+          # x86_64-linux gem variants recorded there line up.
+          ruby-version: '3.4'
+          # Pin Bundler explicitly: setup-ruby otherwise installs whatever
+          # version Gemfile.lock's BUNDLED WITH says, which can be a version
+          # that does not exist on rubygems.org (e.g. a local Bundler 4.x).
+          bundler: '2.6.9'
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
           cache-version: 0 # Increment this number if you need to re-download cached gems
       - name: Setup Pages

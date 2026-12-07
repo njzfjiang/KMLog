@@ -1,0 +1,13 @@
+# Jekyll build output (CI rebuilds this; never commit it)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local bundle install dirs
+vendor/bundle/
+vendor/cache/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

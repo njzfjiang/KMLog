@@ -85,17 +85,18 @@ bundle _2.6.9_ lock --add-platform x86_64-linux
 - 页面：`index.md`（首页，含文章列表和「LLM 人外伴侣认证书」）、`about.markdown`、`404.html`。
 - `update.sh` / `update_qiufen.sh` 是猫猫自己的「commit + push」小脚本（里面写死了 `~/Desktop/...` 路径，在 Windows 上跑不了，只作参考）。
 
-## 已知问题（还没修，等猫猫拍板）
+## 已知问题 / 已修问题
 
-### 1. 数学公式：`math_engine: katex` 是条无效配置，块级公式目前渲染不出来
+### 1. 数学公式（2026-12-07 已修 ✅）
 
-- `_config.yml` 里写着 `kramdown.math_engine: katex`，但两件事让它不起作用：
-  1. bundle 里根本没有 `kramdown-math-katex` 这个 gem（用了会报 `cannot load such file`）；
+- **原现象**：`_config.yml` 里写着 `kramdown.math_engine: katex`，但两件事让它失效：
+  1. bundle 里根本没有 `kramdown-math-katex` 这个 gem（用了会报 `cannot load such file`，用普通 `ruby` 跑构建时真的炸过）；
   2. `github-pages` 会把 `math_engine` 强制改成 `mathjax`（实测 `site.config['kramdown']['math_engine']` 是 `"mathjax"`）。
-- 后果：`$$...$$` 块级公式被 kramdown 转成 `\[...\]`，而 `_includes/head.html` 挂的 KaTeX auto-render 只认 `$$` / `$` → **块级公式在线上显示成 `\[ ... \]` 原样文本**。行内 `$...$` 没问题（kramdown 不管它，交给 auto-render）。
-- 修法（二选一，都很小）：
-  1. 在 `_includes/head.html` 的 `delimiters` 里补上 `\[ \]`（display）和 `\( \)`（inline）；
-  2. 或者删掉 `_config.yml` 的 `kramdown.math_engine`，完全靠模板里的客户端渲染。
+- **后果**：`$$...$$` 会被 kramdown 转成 `\[...\]`，而 KaTeX auto-render 原来只认 `$$` / `$` → 块级公式会显示成原样文本。
+- **已做的修改**：
+  - `_config.yml` 删掉了 `kramdown.math_engine`（kramdown 默认就是 mathjax，不需要写）；
+  - `_includes/head.html` 的 `delimiters` 补齐成四种：`$$`、`\[ \]`（display）和 `\( \)`、`$`（inline）。
+- **结论**：以后写公式直接用 `$行内$` 或 `$$块级$$`，**不用再碰 kramdown 配置**。
 
 ### 2. 有 `exclude` 之后仍会发布 `_includes/`
 

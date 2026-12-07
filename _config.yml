@@ -59,6 +59,8 @@ exclude:
   - vendor/cache/
   - vendor/gems/
   - vendor/ruby/
+# 数学公式：这里不要再写 kramdown.math_engine。
+# katex 引擎需要 bundle 之外的 gem（kramdown-math-katex），而且 github-pages 会把
+# math_engine 强制改成 mathjax。公式统一交给 _includes/head.html 里的 KaTeX
+# auto-render 在浏览器端渲染（详见 MEMORY.md）。
 markdown: kramdown
-kramdown:
-  math_engine: katex

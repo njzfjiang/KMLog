@@ -29,13 +29,11 @@ github_username:  njzfjiang
 
 # Build settings
 theme: minima
-plugins:
-  - jekyll-feed
 
 # 插件
+# 注意：jekyll-sass-converter 是 Jekyll 内置的转换器，不是插件，不能写在这里。
 plugins:
   - jekyll-feed
-  - jekyll-sass-converter  # 确保有这个
 
 # Sass配置
 sass:

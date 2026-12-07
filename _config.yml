@@ -48,6 +48,8 @@ include: ['_includes']
 # MEMORY.md 是交接笔记，README 和两个 .sh 是仓库维护文件，都不需要发布。
 exclude:
   - MEMORY.md
+  - PROJECT.md
+  - WORKLOG.md
   - README.md
   - update.sh
   - update_qiufen.sh

@@ -11,3 +11,8 @@ vendor/cache/
 # OS / editor noise
 .DS_Store
 Thumbs.db
+
+# Local notes (keep out of Git)
+/MEMORY.md
+/PROJECT.md
+/WORKLOG.md
